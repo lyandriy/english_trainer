@@ -96,7 +96,6 @@ class _CustomEntryScreenState extends State<CustomEntryScreen> {
                           textInputAction: TextInputAction.next,
                           decoration: InputDecoration(
                             labelText: _labels[f],
-                            border: const OutlineInputBorder(),
                             isDense: true,
                           ),
                           validator: (v) => f != optional && (v == null || v.trim().isEmpty)

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n.dart';
+import '../theme.dart';
 import '../models.dart';
 import '../storage.dart';
 import 'home_screen.dart';
@@ -46,7 +47,18 @@ class LanguageScreen extends StatelessWidget {
           for (final l in kLanguages)
             Card(
               child: ListTile(
-                leading: CircleAvatar(child: Text(l.code.toUpperCase())),
+                leading: Container(
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    gradient: l.code == current ? AppColors.primaryGradient : null,
+                    color: l.code == current ? null : AppColors.surfaceHigh,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Text(l.code.toUpperCase(),
+                      style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white)),
+                ),
                 title: Text(l.name, style: const TextStyle(fontSize: 18)),
                 trailing: l.code == current
                     ? Icon(Icons.check_circle, color: Theme.of(context).colorScheme.primary)

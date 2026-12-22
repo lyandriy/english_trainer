@@ -46,7 +46,6 @@ class _PickItemsScreenState extends State<PickItemsScreen> {
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
                 hintText: t.search,
-                border: const OutlineInputBorder(),
               ),
               onChanged: (v) => setState(() => _query = v),
             ),

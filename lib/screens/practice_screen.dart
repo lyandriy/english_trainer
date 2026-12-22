@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../answer_checker.dart';
 import '../l10n.dart';
+import '../theme.dart';
 import '../models.dart';
 import '../storage.dart';
 import '../widgets/question_view.dart';
@@ -222,7 +223,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
             for (final x in _entries)
               Chip(
                 avatar: x.done
-                    ? const Icon(Icons.check, color: Colors.green, size: 18)
+                    ? const Icon(Icons.check, color: AppColors.success, size: 18)
                     : CircleAvatar(child: Text('${x.streak}')),
                 label: Text(x.item.prompt),
               ),
@@ -237,7 +238,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
-        const Icon(Icons.emoji_events, size: 96, color: Colors.amber),
+        const Icon(Icons.emoji_events, size: 96, color: AppColors.warning),
         const SizedBox(height: 16),
         Text(
           t.finished(widget.topic, _entries.length),
@@ -249,7 +250,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
         const SizedBox(height: 24),
         for (final e in _entries)
           ListTile(
-            leading: const Icon(Icons.check_circle, color: Colors.green),
+            leading: const Icon(Icons.check_circle, color: AppColors.success),
             title: Text(e.item.summary),
           ),
         const SizedBox(height: 24),
@@ -274,7 +275,7 @@ class _StreakDots extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Icon(
               i < streak ? Icons.star : Icons.star_border,
-              color: i < streak ? Colors.amber : scheme.outline,
+              color: i < streak ? AppColors.warning : scheme.outline,
             ),
           ),
       ],
@@ -306,7 +307,7 @@ class _Feedback extends StatelessWidget {
     } else {
       msg = t.correctMsg(streak, kRoundsToLearn);
     }
-    final color = revealed ? Colors.orange : (ok ? Colors.green : Colors.red);
+    final color = revealed ? AppColors.warning : (ok ? AppColors.success : AppColors.error);
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(

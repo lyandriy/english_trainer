@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n.dart';
+import '../theme.dart';
 import '../models.dart';
 import '../storage.dart';
 
@@ -54,7 +55,7 @@ class _LearnedListScreenState extends State<LearnedListScreen> {
               itemBuilder: (_, i) {
                 final item = items[i];
                 return ListTile(
-                  leading: const Icon(Icons.check_circle, color: Colors.green),
+                  leading: const Icon(Icons.check_circle, color: AppColors.success),
                   title: Text(item.summary),
                   trailing: IconButton(
                     tooltip: t.removeTooltip,

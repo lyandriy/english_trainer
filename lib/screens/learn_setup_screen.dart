@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../l10n.dart';
 import '../models.dart';
 import '../storage.dart';
+import '../theme.dart';
 import 'custom_entry_screen.dart';
 import 'pick_items_screen.dart';
 import 'practice_screen.dart';
@@ -118,11 +119,20 @@ class _LearnSetupScreenState extends State<LearnSetupScreen> {
             onTap: _write,
           ),
           const SizedBox(height: 16),
-          Card(
-            color: Theme.of(context).colorScheme.secondaryContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(t.rule),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.cyan.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.cyan.withValues(alpha: 0.3)),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.info_outline, color: AppColors.cyan),
+                const SizedBox(width: 12),
+                Expanded(child: Text(t.rule)),
+              ],
             ),
           ),
         ],
@@ -148,10 +158,10 @@ class _Option extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        leading: Icon(icon),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+        leading: GradientIcon(icon, size: 42),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.white)),
         subtitle: Text(subtitle),
-        trailing: const Icon(Icons.play_arrow),
+        trailing: const Icon(Icons.play_arrow_rounded, color: AppColors.violet),
         enabled: onTap != null,
         onTap: onTap,
       ),

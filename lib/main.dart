@@ -5,6 +5,7 @@ import 'models.dart';
 import 'screens/home_screen.dart';
 import 'screens/language_screen.dart';
 import 'storage.dart';
+import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,12 +29,8 @@ class EnglishTrainerApp extends StatelessWidget {
         locale: Locale(lang),
         supportedLocales: [for (final l in kLanguages) Locale(l.code)],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-        darkTheme: ThemeData(
-          colorSchemeSeed: Colors.indigo,
-          brightness: Brightness.dark,
-          useMaterial3: true,
-        ),
+        theme: buildAppTheme(),
+        themeMode: ThemeMode.dark,
         home: firstTime ? const LanguageScreen(firstTime: true) : const HomeScreen(),
       ),
     );

@@ -109,6 +109,16 @@ abstract class L10n {
   String removedSnack(String x);
   String get undo;
   String get removeTooltip;
+
+  // Buscar un verbo
+  String get lookupTitle;
+  String get lookupSub;
+  String get lookupField;
+  String get lookupNotFound;
+  String get baseLabel;
+  String get irregularVerb;
+  String get regularVerb;
+  String get regularNote;
 }
 
 // ───────────────────────────── Español ─────────────────────────────
@@ -258,6 +268,23 @@ class _Es extends L10n {
   String get undo => 'Deshacer';
   @override
   String get removeTooltip => 'Quitar de mi lista';
+  @override
+  String get lookupTitle => 'Buscar un verbo';
+  @override
+  String get lookupSub => 'Escribe un verbo y verás sus tres formas';
+  @override
+  String get lookupField => 'Verbo (en inglés o en español)';
+  @override
+  String get lookupNotFound => 'No se ha encontrado ese verbo.';
+  @override
+  String get baseLabel => '1ª forma (infinitivo)';
+  @override
+  String get irregularVerb => 'Verbo irregular';
+  @override
+  String get regularVerb => 'Verbo regular';
+  @override
+  String get regularNote => 'No está en la lista de irregulares, así que se forma '
+      'añadiendo -ed. Si es un verbo poco común, comprueba la ortografía.';
 }
 
 // ───────────────────────────── Français ─────────────────────────────
@@ -408,6 +435,23 @@ class _Fr extends L10n {
   String get undo => 'Annuler';
   @override
   String get removeTooltip => 'Retirer de ma liste';
+  @override
+  String get lookupTitle => 'Chercher un verbe';
+  @override
+  String get lookupSub => 'Écris un verbe pour voir ses trois formes';
+  @override
+  String get lookupField => 'Verbe (en anglais ou en français)';
+  @override
+  String get lookupNotFound => 'Verbe introuvable.';
+  @override
+  String get baseLabel => '1re forme (infinitif)';
+  @override
+  String get irregularVerb => 'Verbe irrégulier';
+  @override
+  String get regularVerb => 'Verbe régulier';
+  @override
+  String get regularNote => "Il n'est pas dans la liste des irréguliers : on ajoute -ed. "
+      "Si c'est un verbe peu courant, vérifie l'orthographe.";
 }
 
 // ───────────────────────────── Deutsch ─────────────────────────────
@@ -558,6 +602,23 @@ class _De extends L10n {
   String get undo => 'Rückgängig';
   @override
   String get removeTooltip => 'Aus meiner Liste entfernen';
+  @override
+  String get lookupTitle => 'Verb nachschlagen';
+  @override
+  String get lookupSub => 'Gib ein Verb ein und sieh seine drei Formen';
+  @override
+  String get lookupField => 'Verb (auf Englisch oder Deutsch)';
+  @override
+  String get lookupNotFound => 'Dieses Verb wurde nicht gefunden.';
+  @override
+  String get baseLabel => '1. Form (Infinitiv)';
+  @override
+  String get irregularVerb => 'Unregelmäßiges Verb';
+  @override
+  String get regularVerb => 'Regelmäßiges Verb';
+  @override
+  String get regularNote => 'Nicht in der Liste der unregelmäßigen Verben, also wird -ed '
+      'angehängt. Prüfe bei seltenen Verben die Schreibweise.';
 }
 
 // ───────────────────────────── Italiano ─────────────────────────────
@@ -707,6 +768,23 @@ class _It extends L10n {
   String get undo => 'Annulla';
   @override
   String get removeTooltip => 'Togli dalla mia lista';
+  @override
+  String get lookupTitle => 'Cerca un verbo';
+  @override
+  String get lookupSub => 'Scrivi un verbo e vedrai le sue tre forme';
+  @override
+  String get lookupField => 'Verbo (in inglese o in italiano)';
+  @override
+  String get lookupNotFound => 'Verbo non trovato.';
+  @override
+  String get baseLabel => '1ª forma (infinito)';
+  @override
+  String get irregularVerb => 'Verbo irregolare';
+  @override
+  String get regularVerb => 'Verbo regolare';
+  @override
+  String get regularNote => "Non è nella lista degli irregolari, quindi si aggiunge -ed. "
+      "Se è un verbo poco comune, controlla l'ortografia.";
 }
 
 // ───────────────────────────── Português ─────────────────────────────
@@ -856,6 +934,23 @@ class _Pt extends L10n {
   String get undo => 'Desfazer';
   @override
   String get removeTooltip => 'Tirar da minha lista';
+  @override
+  String get lookupTitle => 'Procurar um verbo';
+  @override
+  String get lookupSub => 'Escreva um verbo e veja as suas três formas';
+  @override
+  String get lookupField => 'Verbo (em inglês ou em português)';
+  @override
+  String get lookupNotFound => 'Verbo não encontrado.';
+  @override
+  String get baseLabel => '1ª forma (infinitivo)';
+  @override
+  String get irregularVerb => 'Verbo irregular';
+  @override
+  String get regularVerb => 'Verbo regular';
+  @override
+  String get regularNote => 'Não está na lista dos irregulares, por isso acrescenta-se -ed. '
+      'Se for um verbo pouco comum, verifique a ortografia.';
 }
 
 // ───────────────────────────── Українська ─────────────────────────────
@@ -1002,4 +1097,21 @@ class _Uk extends L10n {
   String get undo => 'Скасувати';
   @override
   String get removeTooltip => 'Прибрати з мого списку';
+  @override
+  String get lookupTitle => 'Знайти дієслово';
+  @override
+  String get lookupSub => 'Напиши дієслово й побач його три форми';
+  @override
+  String get lookupField => 'Дієслово (англійською чи українською)';
+  @override
+  String get lookupNotFound => 'Такого дієслова не знайдено.';
+  @override
+  String get baseLabel => '1-ша форма (інфінітив)';
+  @override
+  String get irregularVerb => 'Неправильне дієслово';
+  @override
+  String get regularVerb => 'Правильне дієслово';
+  @override
+  String get regularNote => 'Його немає в списку неправильних, тому додається -ed. '
+      'Якщо це рідкісне дієслово, перевір написання.';
 }

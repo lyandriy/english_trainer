@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n.dart';
+import '../theme.dart';
 import '../models.dart';
 
 /// Muestra la palabra/verbo y los campos a rellenar. Si [results] no es null,
@@ -27,40 +28,37 @@ class QuestionView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final n = item.fields.length;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Card(
-          color: scheme.primaryContainer,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
-            child: Column(
-              children: [
-                Text(
-                  item.prompt,
-                  textAlign: TextAlign.center,
-                  style: text.displaySmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: scheme.onPrimaryContainer,
-                  ),
+        GradientCard(
+          padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 16),
+          child: Column(
+            children: [
+              Text(
+                item.prompt,
+                textAlign: TextAlign.center,
+                style: text.displaySmall?.copyWith(
+                  fontWeight: FontWeight.w900,
+                  color: Colors.white,
+                  letterSpacing: -0.5,
                 ),
-                if (item.hint != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    item.hint!,
-                    textAlign: TextAlign.center,
-                    style: text.titleMedium?.copyWith(color: scheme.onPrimaryContainer),
-                  ),
-                ],
+              ),
+              if (item.hint != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  item.hint!,
+                  textAlign: TextAlign.center,
+                  style: text.titleMedium?.copyWith(color: Colors.white.withValues(alpha: 0.85)),
+                ),
               ],
-            ),
+            ],
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         for (var i = 0; i < n; i++) ...[
           _field(i, n, text),
           const SizedBox(height: 16),
@@ -75,8 +73,8 @@ class QuestionView extends StatelessWidget {
     final Color? color = !checked
         ? null
         : revealed
-            ? Colors.orange
-            : (ok ? Colors.green : Colors.red);
+            ? AppColors.warning
+            : (ok ? AppColors.success : AppColors.error);
     final expected = item.fields[i].expected;
 
     return TextField(
@@ -97,7 +95,6 @@ class QuestionView extends StatelessWidget {
       style: text.titleLarge,
       decoration: InputDecoration(
         labelText: item.fields[i].label,
-        border: const OutlineInputBorder(),
         filled: checked,
         fillColor: color?.withValues(alpha: 0.12),
         suffixIcon: !checked
@@ -110,7 +107,7 @@ class QuestionView extends StatelessWidget {
             ? null
             : (ok ? t.correctIs(expected) : t.rightAnswerIs(expected)),
         helperStyle: TextStyle(
-          color: checked && !ok ? Colors.red : null,
+          color: checked && !ok ? AppColors.error : null,
           fontWeight: FontWeight.w600,
         ),
       ),

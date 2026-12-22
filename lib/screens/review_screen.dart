@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../answer_checker.dart';
 import '../l10n.dart';
+import '../theme.dart';
 import '../models.dart';
 import '../storage.dart';
 import '../widgets/question_view.dart';
@@ -124,12 +125,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
               padding: const EdgeInsets.only(right: 16),
               child: Row(
                 children: [
-                  const Icon(Icons.check_circle, color: Colors.green, size: 20),
+                  const Icon(Icons.check_circle, color: AppColors.success, size: 20),
                   const SizedBox(width: 4),
                   Text('$_correct',
                       style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                   const SizedBox(width: 12),
-                  const Icon(Icons.cancel, color: Colors.red, size: 20),
+                  const Icon(Icons.cancel, color: AppColors.error, size: 20),
                   const SizedBox(width: 4),
                   Text('${_total - _correct}',
                       style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
@@ -165,7 +166,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
             _revealed ? t.answerShown : (ok ? t.correctShort : t.wrongShort),
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: _revealed ? Colors.orange : (ok ? Colors.green : Colors.red),
+              color: _revealed ? AppColors.warning : (ok ? AppColors.success : AppColors.error),
               fontWeight: FontWeight.bold,
               fontSize: 20,
             ),
